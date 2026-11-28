@@ -1,14 +1,13 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 
-from Game import Game
 
 
-class Menu(Game):
+class Menu:
 
-    def __init__(self):
-        self.window: Surface = None
-        self.run: none = None
+    def __init__(self, window):
+        self.window = window
 
-    def run(self) -> -> none:
+
+    def run(self):
         pass
