@@ -4,12 +4,23 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+from code.Background import Background
+from code.Const import WIN_WIDTH
 
 if TYPE_CHECKING:
-    from Entity import Entity
+    from Entity1 import Entity1
 
 
 class EntityFactory:
 
-    def get_entity(self, entity_type: str) -> -> Entity:
-        pass
+    @staticmethod
+    def get_entity(entity_name: str, position=(0, 0)):
+        match entity_name:
+            case 'Level1Bg':
+                list_bg = []
+                for i in range(4):
+                    list_bg.append(Background(f'Level1Bg{i}', (0, 0)))
+                    list_bg.append(Background(f'Level1Bg{i}', (WIN_WIDTH, 0)))
+                return list_bg
+
+
