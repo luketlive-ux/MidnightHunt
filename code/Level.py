@@ -1,12 +1,13 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 import sys
+import random
 
 import pygame
 from pygame import Surface, Rect
 from pygame.font import Font
 
-from code.Const import COLOR_WHITE, WIN_HEIGHT, COLOR_RED
+from code.Const import COLOR_WHITE, WIN_HEIGHT, COLOR_RED, EVENT_ENEMY, SPAWN_TIME
 from code.Entity1 import Entity1
 from code.EntityFactory import EntityFactory
 
@@ -19,7 +20,9 @@ class Level:
         self.game_mode = game_mode
         self.entity_list: list[Entity1] = []
         self.entity_list.extend(EntityFactory.get_entity('Level1Bg'))
+        self.entity_list.append(EntityFactory.get_entity('Player1'))
         self.timeout = 20000  # 20 segundos
+        pygame.time.set_timer(EVENT_ENEMY, SPAWN_TIME)
 
     def run(self):
         pygame.mixer_music.load(f'./asset/{self.name}.ogg')
@@ -34,6 +37,9 @@ class Level:
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     sys.exit()
+                if event.type == EVENT_ENEMY:
+                    choice = random.choice(('Enemy1', 'Enemy2'))
+                    self.entity_list.append(EntityFactory.get_entity(choice))
 
             # printed text
             self.level_text(14, f'{self.name} - Timeout: {self.timeout / 1000 :.1f}s', COLOR_RED, (10, 5))
@@ -41,8 +47,6 @@ class Level:
             self.level_text(14, f'entidades: {len(self.entity_list)}', COLOR_RED, (10, WIN_HEIGHT - 20))
             pygame.display.flip()
         pass
-
-
 
     def level_text(self, text_size: int, text: str, text_color: tuple, text_pos: tuple):
         text_font: Font = pygame.font.SysFont(name="Chiller", size=text_size)
