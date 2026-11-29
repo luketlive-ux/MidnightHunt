@@ -2,15 +2,16 @@
 # -*- coding: utf-8 -*-
 import pygame
 
-from code.Const import ENTITY_SPEED, WIN_HEIGHT, WIN_WIDTH
+from code.Const import ENTITY_SPEED, WIN_HEIGHT, WIN_WIDTH, PLAYER_KEY_SHOOT, ENTITY_SHOT_DELAY
 from code.Entity1 import Entity1
+from code.PlayerShot import PlayerShot
 
 
 class Player(Entity1):
 
     def __init__(self, name, position: tuple):
         super().__init__(name, position)
-
+        self.shot_delay = ENTITY_SHOT_DELAY[self.name]
 
     def move(self, ):
         pressed_key = pygame.key.get_pressed()
@@ -23,3 +24,11 @@ class Player(Entity1):
         if pressed_key[pygame.K_RIGHT] and self.rect.right < WIN_WIDTH:
             self.rect.centerx += ENTITY_SPEED[self.name]
         pass
+
+    def shoot(self):
+        self.shot_delay -= 1
+        if self.shot_delay == 0:
+            self.shot_delay = ENTITY_SHOT_DELAY[self.name]
+            pressed_key = pygame.key.get_pressed()
+            if pressed_key[PLAYER_KEY_SHOOT[self.name]]:
+                return PlayerShot(name=f'{self.name}Shot', position=(self.rect.centerx, self.rect.centery))
