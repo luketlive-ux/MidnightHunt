@@ -4,10 +4,10 @@ import pygame.image
 from pygame import Surface, Rect
 from pygame.font import Font
 from code.Const import WIN_WIDTH
-from code.Const import COLOR_RED
+from code.Const import C_RED
 from code.Const import MENU_OPTION
-from code.Const import COLOR_WHITE
-from code.Const import COLOR_YELLOW
+from code.Const import C_WHITE
+from code.Const import C_YELLOW
 
 class Menu:
 
@@ -24,14 +24,14 @@ class Menu:
         while True:
             # DRAW IMAGES
             self.window.blit(source=self.surf, dest=self.rect)
-            self.menu_text(90, "Midnight", COLOR_RED, ((WIN_WIDTH / 2), 70))
-            self.menu_text(90, "Hunt", COLOR_RED, ((WIN_WIDTH / 2), 140))
+            self.menu_text(90, "Midnight", C_RED, ((WIN_WIDTH / 2), 70))
+            self.menu_text(90, "Hunt", C_RED, ((WIN_WIDTH / 2), 140))
 
             for i in range(len(MENU_OPTION)):
                 if i == menu_option:
-                    self.menu_text(20, MENU_OPTION[i], COLOR_YELLOW, ((WIN_WIDTH / 2), 200 + 30 * i))
+                    self.menu_text(20, MENU_OPTION[i], C_YELLOW, ((WIN_WIDTH / 2), 200 + 30 * i))
                 else:
-                    self.menu_text(20, MENU_OPTION[i], COLOR_WHITE, ((WIN_WIDTH / 2), 200 + 30 * i))
+                    self.menu_text(20, MENU_OPTION[i], C_WHITE, ((WIN_WIDTH / 2), 200 + 30 * i))
             pygame.display.flip()
 
             # Check of all events
